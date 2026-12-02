@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:Vorfahrt.Models"
+             xmlns:s="clr-namespace:Vorfahrt.Services"
+             x:Class="Vorfahrt.Views.DriverPage"
+             x:DataType="s:AppState"
+             Title="Fahrer-Modus"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Online/Offline -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding OnlineText}" FontAttributes="Bold" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" IsToggled="{Binding IsDriverOnline}" OnColor="#22C55E" />
+                </Grid>
+            </Border>
+
+            <!-- Heute -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,*">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="{Binding EarningsText}" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Verdienst heute" FontSize="12" TextColor="{StaticResource Muted}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="{Binding JobsDoneToday}" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Erledigt" FontSize="12" TextColor="{StaticResource Muted}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Angenommene Aufträge -->
+            <VerticalStackLayout IsVisible="{Binding HasAcceptedJobs}" Spacing="8">
+                <Label Text="ANGENOMMEN" Style="{StaticResource SectionHeader}" />
+                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding AcceptedJobs}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:Job">
+                            <Border Style="{StaticResource Card}">
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                        <Label Text="{Binding Service.Emoji}" FontSize="22" VerticalOptions="Center" />
+                                        <VerticalStackLayout Grid.Column="1">
+                                            <Label Text="{Binding RouteText}" FontAttributes="Bold" FontSize="14" />
+                                            <Label Text="{Binding InfoText}" FontSize="12" TextColor="{StaticResource Muted}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding PayoutText}" TextColor="#16A34A"
+                                               FontAttributes="Bold" VerticalOptions="Center" />
+                                    </Grid>
+                                    <Button Text="Als erledigt markieren" BackgroundColor="#16A34A"
+                                            Clicked="OnCompleteClicked" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Offene Aufträge -->
+            <VerticalStackLayout IsVisible="{Binding IsDriverOnline}" Spacing="8">
+                <Label Text="OFFENE AUFTRÄGE IN DEINER NÄHE" Style="{StaticResource SectionHeader}" />
+                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding OpenJobs}">
+                    <BindableLayout.EmptyView>
+                        <Label Text="Gerade keine Aufträge." TextColor="{StaticResource Muted}" Margin="4,0" />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:Job">
+                            <Border Style="{StaticResource Card}">
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                        <Label Text="{Binding Service.Emoji}" FontSize="22" VerticalOptions="Center" />
+                                        <VerticalStackLayout Grid.Column="1">
+                                            <Label Text="{Binding RouteText}" FontAttributes="Bold" FontSize="14" />
+                                            <Label Text="{Binding InfoText}" FontSize="12" TextColor="{StaticResource Muted}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding PayoutText}" TextColor="#16A34A"
+                                               FontAttributes="Bold" VerticalOptions="Center" />
+                                    </Grid>
+                                    <Button Text="Annehmen" Clicked="OnAcceptClicked" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Button Text="Aufträge aktualisieren" Style="{StaticResource SecondaryButton}"
+                        Clicked="OnRefreshClicked" />
+            </VerticalStackLayout>
+
+            <Label Text="Geh online, um Aufträge in deiner Nähe zu sehen."
+                   TextColor="{StaticResource Muted}" Margin="4,0"
+                   IsVisible="{Binding IsDriverOffline}" />
+
+            <Label Margin="4,12,4,24" FontSize="12" TextColor="{StaticResource Muted}"
+                   Text="Hinweis: Wer als Fahrer Geld verdient, braucht je nach Dienst eine Gewerbeberechtigung. Das wird vor dem Start mit der WKO geklärt." />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

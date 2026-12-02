@@ -1,5 +1,5 @@
-build/
-*.xcodeproj/
-DerivedData/
+bin/
+obj/
+.vs/
+*.user
 .DS_Store
-xcuserdata/

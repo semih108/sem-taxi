@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Vorfahrt.ViewModels"
+             x:Class="Vorfahrt.Views.BookingPage"
+             x:DataType="vm:BookingViewModel"
+             Title="{Binding Service.Title}"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <!-- Kopf -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="52,*" ColumnSpacing="12">
+                    <Border Style="{StaticResource IconBox}" BackgroundColor="{Binding Service.Color}">
+                        <Label Text="{Binding Service.Emoji}" FontSize="24"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Grid.Column="1" Text="{Binding Service.Subtitle}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Route -->
+            <Label Text="ROUTE" Style="{StaticResource SectionHeader}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding Service.PickupLabel}" Style="{StaticResource FieldLabel}" />
+                    <Picker ItemsSource="{Binding Places}" SelectedItem="{Binding Pickup}" />
+
+                    <VerticalStackLayout IsVisible="{Binding IsNotWerkstatt}" Spacing="6">
+                        <Label Text="{Binding Service.DestinationLabel}" Style="{StaticResource FieldLabel}" />
+                        <Picker ItemsSource="{Binding Places}" SelectedItem="{Binding Destination}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding IsWerkstatt}" Spacing="6">
+                        <Label Text="Werkstatt" Style="{StaticResource FieldLabel}" />
+                        <Picker ItemsSource="{Binding Workshops}" SelectedItem="{Binding Workshop}" />
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding ValidationMessage}" TextColor="#B91C1C" FontSize="13"
+                           IsVisible="{Binding HasValidationMessage}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Zeitpunkt -->
+            <Label Text="ZEITPUNKT" Style="{StaticResource SectionHeader}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Später planen" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding ScheduleLater}" OnColor="{StaticResource Primary}" />
+                    </Grid>
+                    <HorizontalStackLayout Spacing="12" IsVisible="{Binding ScheduleLater}">
+                        <DatePicker Date="{Binding Date}" MinimumDate="{Binding MinDate}" Format="dd.MM.yyyy" />
+                        <TimePicker Time="{Binding Time}" Format="HH:mm" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Heimbringdienst -->
+            <VerticalStackLayout IsVisible="{Binding IsHeimbringen}" Spacing="8">
+                <Label Text="DEIN FAHRZEUG" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Kennzeichen" Style="{StaticResource FieldLabel}" />
+                        <Entry Text="{Binding Plate}" Placeholder="z. B. FK-123AB" Keyboard="Text" />
+                        <Label Text="Getriebe" Style="{StaticResource FieldLabel}" />
+                        <Picker ItemsSource="{Binding Transmissions}" SelectedItem="{Binding Transmission}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Margin="4,0" FontSize="12" TextColor="{StaticResource Muted}"
+                       Text="Der Fahrer kommt mit einem Klapp-E-Scooter, fährt dich in deinem Auto heim und fährt mit dem Scooter wieder weg." />
+            </VerticalStackLayout>
+
+            <!-- Werkstatt -->
+            <VerticalStackLayout IsVisible="{Binding IsWerkstatt}" Spacing="8">
+                <Label Text="AUFTRAG" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Leistung" Style="{StaticResource FieldLabel}" />
+                        <Picker ItemsSource="{Binding WorkshopServices}" SelectedItem="{Binding WorkshopService}" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Schlüsselübergabe persönlich" VerticalOptions="Center" />
+                            <Switch Grid.Column="1" IsToggled="{Binding KeyHandover}" OnColor="{StaticResource Primary}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Kurier -->
+            <VerticalStackLayout IsVisible="{Binding IsKurier}" Spacing="8">
+                <Label Text="SENDUNG" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Größe" Style="{StaticResource FieldLabel}" />
+                        <Picker ItemsSource="{Binding ParcelSizes}" SelectedItem="{Binding ParcelSize}" />
+                        <Label Text="Was wird transportiert?" Style="{StaticResource FieldLabel}" />
+                        <Entry Text="{Binding ItemDescription}" Placeholder="z. B. 3 Umzugskartons" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Anmerkung -->
+            <Label Text="ANMERKUNG FÜR DEN FAHRER" Style="{StaticResource SectionHeader}" />
+            <Border Style="{StaticResource Card}">
+                <Editor Text="{Binding Note}" Placeholder="z. B. Klingel bei Müller, 2. Stock"
+                        AutoSize="TextChanges" MinimumHeightRequest="60" />
+            </Border>
+
+            <!-- Preis -->
+            <Border Style="{StaticResource Card}" Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Fixpreis" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="{Binding PriceText}" FontSize="22" FontAttributes="Bold" />
+                    </Grid>
+                    <Label Text="{Binding DistanceText}" FontSize="12" TextColor="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="{Binding BookButtonText}" Command="{Binding BookCommand}"
+                    HeightRequest="52" Margin="0,8,0,24" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

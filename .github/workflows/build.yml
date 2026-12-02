@@ -1,0 +1,30 @@
+name: Build (Windows + Android)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: MAUI-Workload installieren
+        run: dotnet workload install maui
+
+      - name: Windows-App bauen
+        run: dotnet build Vorfahrt/Vorfahrt.csproj -f net10.0-windows10.0.19041.0 -c Debug
+
+      - name: Android-App bauen (APK)
+        run: dotnet build Vorfahrt/Vorfahrt.csproj -f net10.0-android -c Debug
+
+      - name: APK hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vorfahrt-Android-APK
+          path: Vorfahrt/bin/Debug/net10.0-android/*-Signed.apk

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:Vorfahrt.Models"
+             xmlns:s="clr-namespace:Vorfahrt.Services"
+             x:Class="Vorfahrt.Views.HomePage"
+             x:DataType="s:AppState"
+             Title="Vorfahrt"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{Binding Greeting}" FontSize="26" FontAttributes="Bold" />
+                <Label Text="Was dürfen wir heute für dich erledigen?" TextColor="{StaticResource Muted}" />
+            </VerticalStackLayout>
+
+            <!-- Laufende Buchung -->
+            <Border Style="{StaticResource Card}" BackgroundColor="#EEF2FF" IsVisible="{Binding HasActiveBooking}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnActiveBookingTapped" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <ActivityIndicator IsRunning="{Binding ActiveBooking.IsBusy}"
+                                       Color="{StaticResource Primary}"
+                                       WidthRequest="24" HeightRequest="24" />
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="{Binding ActiveBooking.Service.Title}" FontSize="12" TextColor="{StaticResource Muted}" />
+                        <Label Text="{Binding ActiveBooking.StatusText}" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="Details ›" VerticalOptions="Center" TextColor="{StaticResource Primary}" />
+                </Grid>
+            </Border>
+
+            <!-- Die drei Dienste -->
+            <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Services}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="m:ServiceInfo">
+                        <Border Style="{StaticResource Card}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnServiceTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="14">
+                                <Border Style="{StaticResource IconBox}" BackgroundColor="{Binding Color}">
+                                    <Label Text="{Binding Emoji}" FontSize="24"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Title}" FontSize="17" FontAttributes="Bold" />
+                                    <Label Text="{Binding Subtitle}" FontSize="13" TextColor="{StaticResource Muted}" />
+                                    <Label Text="{Binding FromPriceText}" FontSize="12" FontAttributes="Bold"
+                                           TextColor="{Binding Color}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{StaticResource Muted}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- So funktioniert's -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="So funktioniert's" FontAttributes="Bold" />
+                    <Label Text="1️⃣  Dienst wählen und Route angeben" FontSize="14" />
+                    <Label Text="2️⃣  Fixpreis sehen und buchen" FontSize="14" />
+                    <Label Text="3️⃣  Fahrt live verfolgen" FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,58 +1,39 @@
-# Vorfahrt – iOS-Prototyp (SwiftUI)
+# Vorfahrt – App-Prototyp (.NET MAUI)
 
 Klickbarer Prototyp mit drei Diensten in einer App:
 - **Heimbringdienst:** Ein Fahrer fährt dich in deinem eigenen Auto heim.
 - **Werkstatt-Service:** Ein Fahrer bringt dein Auto zur Werkstatt.
 - **Kurier:** Privatleute mit Auto liefern Pakete, Einkäufe und Möbel.
 
-Dazu kommen ein Fahrer-Modus (online gehen, Aufträge annehmen, Verdienst) und eine simulierte Live-Verfolgung auf der Karte.
+Dazu kommen ein Fahrer-Modus (online gehen, Aufträge annehmen, Verdienst) und eine simulierte Live-Verfolgung der Fahrt.
 Alle Daten sind Beispieldaten, es gibt kein Backend.
 
-**Voraussetzungen:** Mac mit Xcode 15 oder neuer, iOS 17 oder neuer.
+## Starten unter Windows (am einfachsten)
+1. **Visual Studio 2026** mit der Workload **„.NET Multi-Platform App UI-Entwicklung“** installieren (Visual Studio Installer → Ändern).
+2. Repository klonen und `Vorfahrt/Vorfahrt.csproj` in Visual Studio öffnen.
+3. Oben als Ziel **„Windows Machine“** wählen und **F5** drücken.
 
-## Ohne Mac testen (GitHub + Appetize, kostenlos)
-1. Neues Repository auf GitHub anlegen und den **gesamten Inhalt** dieses Ordners hochladen, auch den Ordner `.github`.
-   Achtung: Beim Hochladen im Browser werden Ordner mit Punkt manchmal ausgelassen. Mit GitHub Desktop oder `git push` funktioniert es sicher.
-2. Auf GitHub den Reiter **Actions** öffnen. Der Build „iOS Simulator Build“ startet automatisch und dauert ca. 5–10 Minuten.
-3. Wenn der Build grün ist: den Lauf anklicken und unten unter *Artifacts* **Vorfahrt-Simulator** herunterladen. Das ist eine ZIP-Datei, in der `Vorfahrt-Simulator.zip` steckt.
-4. Auf **appetize.io** einen kostenlosen Account anlegen und `Vorfahrt-Simulator.zip` hochladen.
-5. Die App läuft jetzt in einem iPhone-Simulator im Browser, auch am Handy.
+Die App öffnet sich in einem Fenster in Handygröße.
 
-Wenn der Build rot ist: Im Log den Schritt „Für den iOS-Simulator bauen“ öffnen und die Zeilen mit `error:` kopieren.
+## Auf dem Android-Handy testen
+- **Variante A:** In Visual Studio als Ziel einen **Android-Emulator** wählen und F5 drücken.
+- **Variante B:** GitHub baut bei jedem Push automatisch eine APK. Dazu auf GitHub **Actions** → letzter Lauf → unter *Artifacts* **Vorfahrt-Android-APK** herunterladen. Die APK aufs Handy kopieren und installieren („Installation aus unbekannten Quellen“ erlauben).
 
-## Starten – Variante A (ohne Zusatztools)
-1. Xcode → *File → New → Project → iOS → App*
-2. Name `Vorfahrt`, Interface **SwiftUI**, Sprache **Swift**
-3. Die von Xcode erzeugten Dateien `ContentView.swift` und `VorfahrtApp.swift` löschen
-4. Alle `.swift`-Dateien aus dem Ordner `Vorfahrt/` ins Projekt ziehen („Copy items if needed“ anhaken)
-5. Beim Target unter *General → Minimum Deployments* **iOS 17.0** einstellen
-6. Einen iPhone-Simulator wählen und auf ▶ drücken
+## iOS
+Der Code ist derselbe. Zum Bauen für iPhone braucht es aber einen Mac (oder einen Cloud-Mac) und einen Apple-Developer-Account. Das lohnt sich erst später.
 
-## Starten – Variante B (XcodeGen)
-```bash
-brew install xcodegen
-cd Vorfahrt
-xcodegen
-open Vorfahrt.xcodeproj
-```
-
-## Dateien
-| Datei | Inhalt |
+## Aufbau
+| Ordner/Datei | Inhalt |
 |---|---|
-| `VorfahrtApp.swift` | App-Start und Tab-Leiste |
-| `Models.swift` | Dienste, Orte, Buchung, Status, Preisberechnung |
-| `MockData.swift` | Beispielorte in Vorarlberg, Werkstätten, Fahrer, Aufträge |
-| `AppState.swift` | Zustand und Simulation (wird später durch das Backend ersetzt) |
-| `HomeView.swift` | Startseite mit den drei Diensten |
-| `BookingFormView.swift` | Buchungsformular, je nach Dienst unterschiedlich |
-| `TrackingView.swift` | Karte, Status, Fahrer, Details |
-| `BookingsView.swift` | Liste der eigenen Fahrten |
-| `DriverView.swift` | Fahrer-Modus |
-| `ProfileView.swift` | Profil und Zahlungsart |
+| `Models/Models.cs` | Dienste, Orte, Buchung, Status, Fahrer, Aufträge, Preisberechnung |
+| `Models/MockData.cs` | Beispielorte in Vorarlberg, Werkstätten, Fahrer, Aufträge |
+| `Services/AppState.cs` | Zentraler Zustand und Simulation (wird später durch ein Backend ersetzt) |
+| `ViewModels/` | Logik für das Buchungsformular und die Fahrt-Verfolgung |
+| `Views/` | Start, Buchung, Verfolgung, Fahrten, Fahrer-Modus, Profil |
 
 ## Nächste Schritte zum MVP
-- Backend (Firebase oder Supabase): Accounts, Buchungen, Echtzeit-Status
-- Echte Adresssuche (`MKLocalSearchCompleter`) statt der festen Ortsliste
-- Live-Standort des Fahrers (`CoreLocation`) und Push-Benachrichtigungen
-- Bezahlung über Stripe (inkl. Apple Pay) und Auszahlung an die Fahrer
+- Backend mit ASP.NET Core + SignalR (Accounts, Buchungen, Echtzeit-Status)
+- Karte (`Microsoft.Maui.Controls.Maps`) und echte Adresssuche
+- Live-Standort des Fahrers und Push-Benachrichtigungen
+- Bezahlung über Stripe und Auszahlung an die Fahrer
 - Rechtliches klären: Gewerbeberechtigung der Fahrer, Versicherung bei Fahrten mit Kundenautos
